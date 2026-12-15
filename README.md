@@ -1,5 +1,7 @@
 # code-bpe-tokenizer
 
+[![tests](https://github.com/solomonriaz/code-bpe-tokenizer/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/code-bpe-tokenizer/actions/workflows/tests.yml)
+
 Byte-level BPE written from scratch (`src/bpe.py`, about 100 lines),
 trained on Python source and compared with GPT-2's tokenizer. The tests
 also include an experiment that failed: a pre-tokenizer I designed to be
