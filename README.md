@@ -7,6 +7,11 @@ trained on Python source and compared with GPT-2's tokenizer. The tests
 also include an experiment that failed: a pre-tokenizer I designed to be
 "code-aware" made compression worse.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Training on Python needs 46% fewer tokens than GPT-2's tokenizer. GPT-2, 50,257 1,522,899; trained, 1,024 1,193,329; trained, 4,096 926,441; trained, 8,192 857,479; trained, 16,384 816,670">
+</picture>
+
 ## Setup
 
 - **Corpus:** the `Lib/` folder of CPython 3.13.0 (1,726 `.py` files).
