@@ -20,15 +20,18 @@ def main() -> None:
     print(f"downloading {URL}")
     with urllib.request.urlopen(URL) as response:
         archive = tarfile.open(fileobj=io.BytesIO(response.read()), mode="r:gz")
-    OUT.mkdir(parents=True)
+    # Unpack beside OUT and rename, so half a corpus is never taken for the whole.
+    part = OUT.with_name(OUT.name + ".part")
+    part.mkdir(parents=True, exist_ok=True)
     count = 0
     for member in archive.getmembers():
         parts = pathlib.PurePosixPath(member.name).parts
         if member.isfile() and len(parts) > 2 and parts[1] == "Lib" and member.name.endswith(".py"):
             # Keep only plain .py files under Lib/, flattened by path.
-            dest = OUT / "__".join(parts[2:])
+            dest = part / "__".join(parts[2:])
             dest.write_bytes(archive.extractfile(member).read())
             count += 1
+    part.rename(OUT)
     print(f"saved {count} files to {OUT}")
 
 
